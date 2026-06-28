@@ -4,6 +4,7 @@ import org.springframework.boot.context.config.ConfigDataResourceNotFoundExcepti
 import realTime.employee_management_system.entity.employeeEntity;
 import realTime.employee_management_system.repository.EmployeeRepository;
 import realTime.employee_management_system.service.EmployeeService;
+import realTime.employee_management_system.exception.ResourceNotFoundException;
 import java.util.List;
 
 public class EmployeeServiceImpl implements EmployeeService{
@@ -49,7 +50,7 @@ public class EmployeeServiceImpl implements EmployeeService{
 
         employeeEntity employee= getEmployeeById(id);
 
-        repository.delete(employee)
+        repository.delete(employee);
     }
 
 
