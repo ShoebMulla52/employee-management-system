@@ -1,15 +1,18 @@
 package realTime.employee_management_system.service;
 
 import org.springframework.boot.context.config.ConfigDataResourceNotFoundException;
+import org.springframework.stereotype.Service;
 import realTime.employee_management_system.entity.employeeEntity;
+
 import realTime.employee_management_system.repository.EmployeeRepository;
 import realTime.employee_management_system.service.EmployeeService;
 import realTime.employee_management_system.exception.ResourceNotFoundException;
 import java.util.List;
 
+@Service
 public class EmployeeServiceImpl implements EmployeeService{
 
-    private final EmployeeService repository;
+    private final EmployeeRepository repository;
 
     public EmployeeServiceImpl(EmployeeRepository repository){
         this.repository = repository;
@@ -29,7 +32,7 @@ public class EmployeeServiceImpl implements EmployeeService{
 
     @Override
     public employeeEntity getEmployeeById(Integer id){
-        return repository.findById(id
+        return repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Employee not found with id: " + id));
     }
 
