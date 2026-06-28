@@ -9,6 +9,7 @@ public class employeeEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
     long id;
 
     public long getId() {
